@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance salle — 60 min — OnAir Annecy Centre</title>
+<style>
+  :root {
+    --fg: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e0ddd6;
+    --surface: #faf8f4;
+    --bg: #ffffff;
+    --accent: #c2410c;
+    --ok: #15803d;
+    --warn: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e8e6e1;
+      --muted: #9a958c;
+      --border: #332f29;
+      --surface: #1b1917;
+      --bg: #111010;
+      --accent: #fb923c;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; padding: 32px 20px 80px; max-width: 880px;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+    color: var(--fg); background: var(--bg);
+  }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  h2 {
+    font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin: 48px 0 4px; font-weight: 700;
+  }
+  h2 + .phase-meta { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  h3 { font-size: 19px; margin: 0; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .bar span {
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 0 0 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .card {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); padding: 20px; margin: 0 0 16px;
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .dose {
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 1px 8px;
+  }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .fig-line { fill: none; stroke: var(--fg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .fig-head { fill: var(--fg); stroke: none; }
+  .fig-gear { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .fig-gear-solid { fill: var(--accent); stroke: none; }
+  .fig-ghost { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linecap: round; }
+  .fig-ground { stroke: var(--border); stroke-width: 2; }
+  .fig-label { fill: var(--muted); font: 600 11px -apple-system, sans-serif; letter-spacing: .06em; }
+  .fig-arrow { fill: none; stroke: var(--accent); stroke-width: 1.8; marker-end: url(#ar); }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; text-align: center; }
+  ol, ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin: 14px 0 4px; }
+  .k:first-child { margin-top: 0; }
+  .err li::marker { color: var(--warn); }
+  .load { font-size: 14px; border-left: 3px solid var(--border); padding-left: 12px; color: var(--muted); }
+  .load b { color: var(--fg); }
+  a { color: var(--accent); }
+  .video { font-size: 14px; }
+  .note {
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; background: var(--surface);
+    font-size: 15px; margin: 0 0 24px;
+  }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor" style="fill: var(--accent)"/>
+    </marker>
+  </defs>
+</svg>
+
+<h1>Séance salle — 60 minutes</h1>
+<p class="lede">OnAir Annecy Centre, lundi midi. Une seule séance de musculation par semaine : elle est complète et toujours identique. On progresse par la charge, jamais en changeant d'exercice.</p>
+
+<div class="bar">
+  <span>8 min échauffement</span>
+  <span>10 min puissance</span>
+  <span>28 min force</span>
+  <span>8 min tronc</span>
+  <span>6 min cardio</span>
+</div>
+
+<div class="note">
+  <b>Comment lire les doses.</b> « 4×5 » = 4 séries de 5 répétitions. Entre deux séries lourdes, 2 minutes de repos. « A1 / A2 » = superset : tu enchaînes A1 puis A2, tu récupères, et tu recommences. Ça fait tenir six exercices de force dans 28 minutes.<br><br>
+  <b>Le repère d'intensité, c'est la réserve.</b> À la fin d'une série, il doit te rester 2 répétitions en magasin. Si tu finis à l'agonie, la charge est trop lourde pour un cycle de 8 semaines. Si tu pourrais en faire 6 de plus, ajoute 2,5 kg la semaine suivante.
+</div>
+
+<table>
+  <tr><th>Minute</th><th>Bloc</th><th>Contenu</th></tr>
+  <tr><td>0–8</td><td>Échauffement</td><td>Rameur, mobilité, activation de l'épaule</td></tr>
+  <tr><td>8–18</td><td>Puissance</td><td>Lancers de médecine-ball, sauts latéraux</td></tr>
+  <tr><td>18–46</td><td>Force</td><td>Squat + tractions, fente bulgare + développé incliné, soulevé de terre roumain + tirage</td></tr>
+  <tr><td>46–54</td><td>Tronc</td><td>Pallof press, gainage latéral, poignets</td></tr>
+  <tr><td>54–60</td><td>Cardio</td><td>10 s / 20 s au rameur</td></tr>
+</table>
+
+<!-- ÉCHAUFFEMENT -->
+<h2>1 · Échauffement</h2>
+<p class="phase-meta">8 minutes. Non négociable : c'est aussi la prévention de l'épaule et du coude, les deux articulations que le tennis et l'escalade sollicitent en même temps.</p>
+
+<div class="card">
+  <div class="card-head"><h3>Rameur, montée progressive</h3><span class="dose">3 min</span></div>
+  <p class="sub">Mise en température générale.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Position d'attaque et de finale au rameur">
+        <line class="fig-ground" x1="6" y1="118" x2="214" y2="118"/>
+        <text class="fig-label" x="6" y="14">1 · ATTAQUE</text>
+        <circle class="fig-head" cx="44" cy="52" r="7"/>
+        <path class="fig-line" d="M44 59 L52 84"/>
+        <path class="fig-line" d="M46 64 L24 62"/>
+        <path class="fig-line" d="M52 84 L34 76 L30 100"/>
+        <path class="fig-line" d="M52 84 L70 86"/>
+        <line class="fig-gear" x1="12" y1="62" x2="26" y2="62"/>
+        <path class="fig-ghost" d="M12 62 L6 62"/>
+        <text class="fig-label" x="118" y="14">2 · FINALE</text>
+        <circle class="fig-head" cx="150" cy="52" r="7"/>
+        <path class="fig-line" d="M150 59 L146 86"/>
+        <path class="fig-line" d="M149 66 L132 70"/>
+        <path class="fig-line" d="M146 86 L176 88 L186 104"/>
+        <line class="fig-gear" x1="122" y1="70" x2="136" y2="70"/>
+        <path class="fig-ghost" d="M122 70 L112 70"/>
+        <path class="fig-arrow" d="M96 100 L116 100"/>
+      </svg>
+      <figcaption>Jambes d'abord, puis le buste, puis les bras.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Résistance 4 ou 5 sur le volant.</li>
+        <li>Minute 1 très facile, minute 2 moyenne, minute 3 tu commences à respirer fort.</li>
+        <li>Ordre du mouvement : pousser avec les jambes, puis basculer le buste en arrière, puis tirer avec les bras. Au retour, l'inverse exact.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Tirer avec les bras en premier : tu te fatigues le dos et tu ne chauffes pas les jambes.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Cat-camel (dos rond / dos creux)</h3><span class="dose">5 aller-retours</span></div>
+  <p class="sub">Réveille la mobilité de la colonne, segment par segment.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Position dos rond puis dos creux à quatre pattes">
+        <line class="fig-ground" x1="6" y1="110" x2="214" y2="110"/>
+        <text class="fig-label" x="6" y="18">1 · DOS ROND</text>
+        <path class="fig-line" d="M30 72 Q62 40 94 68"/>
+        <circle class="fig-head" cx="100" cy="80" r="7"/>
+        <path class="fig-line" d="M32 72 L30 110"/>
+        <path class="fig-line" d="M92 70 L94 110"/>
+        <text class="fig-label" x="118" y="18">2 · DOS CREUX</text>
+        <path class="fig-line" d="M142 60 Q174 86 206 56"/>
+        <circle class="fig-head" cx="210" cy="48" r="7"/>
+        <path class="fig-line" d="M144 60 L142 110"/>
+        <path class="fig-line" d="M204 58 L206 110"/>
+      </svg>
+      <figcaption>À quatre pattes, mains sous les épaules.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>À quatre pattes, mains à l'aplomb des épaules, genoux sous les hanches.</li>
+        <li>Expire en poussant le sol : le dos s'arrondit, le menton rentre.</li>
+        <li>Inspire en creusant : le sternum avance, le regard monte.</li>
+        <li>3 secondes par position, sans forcer en fin d'amplitude.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Open book</h3><span class="dose">5 par côté</span></div>
+  <p class="sub">Rotation du haut du dos. C'est exactement l'amplitude qui manque sur un service et sur un revers à deux mains.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Ouverture du bras en position allongée sur le côté">
+        <line class="fig-ground" x1="6" y1="104" x2="214" y2="104"/>
+        <text class="fig-label" x="6" y="18">1 · DÉPART</text>
+        <circle class="fig-head" cx="28" cy="56" r="7"/>
+        <path class="fig-line" d="M35 58 L84 58"/>
+        <path class="fig-line" d="M84 58 L96 80 L74 96"/>
+        <path class="fig-line" d="M44 58 L48 36 L86 34"/>
+        <text class="fig-label" x="118" y="18">2 · OUVERTURE</text>
+        <circle class="fig-head" cx="140" cy="66" r="7"/>
+        <path class="fig-line" d="M147 68 L196 68"/>
+        <path class="fig-line" d="M196 68 L208 86 L186 100"/>
+        <path class="fig-line" d="M156 66 L150 44 L128 34"/>
+        <path class="fig-arrow" d="M178 50 Q158 34 136 38"/>
+      </svg>
+      <figcaption>Hanches et genoux restent plaqués, seul le buste tourne.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Allongé sur le côté, genoux repliés à 90°, les deux bras tendus devant toi, paumes jointes.</li>
+        <li>Garde les genoux collés au sol (pose-les contre un rouleau si besoin).</li>
+        <li>Ouvre le bras du dessus en grand cercle jusqu'au sol de l'autre côté, en suivant la main du regard.</li>
+        <li>Inspire à l'ouverture, 2 secondes en bout de course, reviens lentement.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Laisser les genoux partir avec le bras : ce n'est plus le dos qui tourne, c'est le bassin, et l'exercice ne sert plus à rien.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Fente avec rotation</h3><span class="dose">5 par côté</span></div>
+  <p class="sub">Ouvre la hanche arrière et le buste en même temps. Prépare la fente bulgare qui arrive plus tard.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Fente avant avec rotation du buste">
+        <line class="fig-ground" x1="6" y1="116" x2="214" y2="116"/>
+        <text class="fig-label" x="6" y="18">1 · FENTE</text>
+        <circle class="fig-head" cx="56" cy="36" r="7"/>
+        <path class="fig-line" d="M56 43 L56 72"/>
+        <path class="fig-line" d="M56 72 L80 90 L80 116"/>
+        <path class="fig-line" d="M56 72 L34 96 L26 116"/>
+        <path class="fig-line" d="M56 50 L40 56"/>
+        <path class="fig-line" d="M56 50 L72 56"/>
+        <text class="fig-label" x="118" y="18">2 · ROTATION</text>
+        <circle class="fig-head" cx="168" cy="36" r="7"/>
+        <path class="fig-line" d="M168 43 L168 72"/>
+        <path class="fig-line" d="M168 72 L192 90 L192 116"/>
+        <path class="fig-line" d="M168 72 L146 96 L138 116"/>
+        <path class="fig-line" d="M168 50 L198 44"/>
+        <path class="fig-line" d="M168 50 L144 44"/>
+        <path class="fig-arrow" d="M186 28 Q168 18 150 28"/>
+      </svg>
+      <figcaption>Genou arrière au-dessus du sol, buste droit.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Grand pas en avant, genou arrière descendu à deux doigts du sol.</li>
+        <li>Bras tendus devant, puis tourne le buste du côté de la jambe avant.</li>
+        <li>Reviens de face, remonte, enchaîne de l'autre côté.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Rotation externe à l'élastique</h3><span class="dose">2×15</span></div>
+  <p class="sub">Le muscle qui freine ton bras après la frappe. C'est l'assurance anti-tendinite d'épaule, et ça coûte 90 secondes.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Rotation externe de l'épaule avec un élastique, coude au corps">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="18">1 · AU VENTRE</text>
+        <circle class="fig-head" cx="62" cy="38" r="7"/>
+        <path class="fig-line" d="M62 45 L62 86"/>
+        <path class="fig-line" d="M62 86 L54 120"/>
+        <path class="fig-line" d="M62 86 L72 120"/>
+        <path class="fig-line" d="M62 52 L62 70 L44 70"/>
+        <path class="fig-gear" d="M44 70 L14 66"/>
+        <text class="fig-label" x="118" y="18">2 · OUVERT</text>
+        <circle class="fig-head" cx="160" cy="38" r="7"/>
+        <path class="fig-line" d="M160 45 L160 86"/>
+        <path class="fig-line" d="M160 86 L152 120"/>
+        <path class="fig-line" d="M160 86 L170 120"/>
+        <path class="fig-line" d="M160 52 L160 70 L190 68"/>
+        <path class="fig-gear" d="M160 70 L128 66"/>
+        <path class="fig-arrow" d="M176 84 Q190 80 194 62"/>
+      </svg>
+      <figcaption>Le coude reste collé au corps du début à la fin.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Élastique accroché à hauteur du nombril, tu te places de profil.</li>
+        <li>Coude plié à 90° et serré contre les côtes — glisse une serviette roulée entre le coude et le flanc, elle ne doit pas tomber.</li>
+        <li>Ouvre l'avant-bras vers l'extérieur sans bouger le coude, 2 secondes pour revenir.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Prendre un élastique trop fort : l'épaule compense en décollant le coude, et le petit muscle visé ne travaille plus. Très léger, c'est voulu.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Y-T-W</h3><span class="dose">1×8 de chaque</span></div>
+  <p class="sub">Réveille le haut du dos avant les tractions et le squat.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Positions de bras en Y, T et W">
+        <text class="fig-label" x="26" y="20">Y</text>
+        <circle class="fig-head" cx="36" cy="46" r="7"/>
+        <path class="fig-line" d="M36 53 L36 92"/>
+        <path class="fig-line" d="M36 60 L12 34"/>
+        <path class="fig-line" d="M36 60 L60 34"/>
+        <text class="fig-label" x="100" y="20">T</text>
+        <circle class="fig-head" cx="110" cy="46" r="7"/>
+        <path class="fig-line" d="M110 53 L110 92"/>
+        <path class="fig-line" d="M110 60 L80 58"/>
+        <path class="fig-line" d="M110 60 L140 58"/>
+        <text class="fig-label" x="176" y="20">W</text>
+        <circle class="fig-head" cx="184" cy="46" r="7"/>
+        <path class="fig-line" d="M184 53 L184 92"/>
+        <path class="fig-line" d="M184 60 L162 68 L158 42"/>
+        <path class="fig-line" d="M184 60 L206 68 L210 42"/>
+      </svg>
+      <figcaption>Debout, buste penché à 30°, pouces vers le haut.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Debout, buste incliné vers l'avant, dos plat, sans charge (ou 1 kg).</li>
+        <li><b>Y</b> : bras tendus en diagonale haute. <b>T</b> : bras écartés sur les côtés. <b>W</b> : coudes pliés serrés, omoplates qui se rapprochent.</li>
+        <li>Lent, 8 répétitions par position. Si tu sens le haut des trapèzes brûler près du cou, descends l'amplitude.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- PUISSANCE -->
+<h2>2 · Puissance</h2>
+<p class="phase-meta">10 minutes, sur un corps frais. C'est le bloc le plus directement transférable au tennis : on cherche la vitesse, jamais la fatigue. Repos complet entre les séries.</p>
+
+<div class="card">
+  <div class="card-head"><h3>Lancer de médecine-ball en rotation</h3><span class="dose">4×5 par côté</span></div>
+  <p class="sub">Le geste du coup droit, mais sans raquette et sans contrainte technique : tu apprends à envoyer la force depuis le sol et la hanche.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Armé puis lancer latéral d'une médecine-ball contre un mur">
+        <line class="fig-ground" x1="6" y1="118" x2="214" y2="118"/>
+        <text class="fig-label" x="6" y="16">1 · ARMÉ</text>
+        <path class="fig-gear" d="M100 16 L100 118"/>
+        <circle class="fig-head" cx="52" cy="40" r="7"/>
+        <path class="fig-line" d="M52 47 L52 80"/>
+        <path class="fig-line" d="M52 80 L38 100 L38 118"/>
+        <path class="fig-line" d="M52 80 L68 100 L68 118"/>
+        <path class="fig-line" d="M52 56 L30 62"/>
+        <path class="fig-line" d="M52 56 L34 68"/>
+        <circle class="fig-gear-solid" cx="24" cy="66" r="9"/>
+        <text class="fig-label" x="118" y="16">2 · LANCER</text>
+        <path class="fig-gear" d="M212 16 L212 118"/>
+        <circle class="fig-head" cx="152" cy="40" r="7"/>
+        <path class="fig-line" d="M152 47 L154 80"/>
+        <path class="fig-line" d="M154 80 L140 100 L140 118"/>
+        <path class="fig-line" d="M154 80 L172 98 L176 118"/>
+        <path class="fig-line" d="M152 56 L182 54"/>
+        <path class="fig-line" d="M152 56 L180 62"/>
+        <circle class="fig-gear-solid" cx="194" cy="56" r="9"/>
+        <path class="fig-arrow" d="M196 40 L212 36"/>
+      </svg>
+      <figcaption>Ballon de 3 kg, à 1,5 m d'un mur plein.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Debout de profil face au mur, pieds écartés largeur d'épaules, ballon tenu à deux mains près de la hanche arrière.</li>
+        <li>Pousse sur le pied arrière, laisse le bassin tourner <b>avant</b> les épaules, et projette le ballon à plat contre le mur.</li>
+        <li>Rattrape-le au rebond, replace-toi, recommence. 5 lancers d'affilée, puis l'autre côté.</li>
+        <li>45 secondes de repos entre les séries : on veut de la vitesse à chaque lancer.</li>
+      </ol>
+      <div class="k">Erreurs fréquentes</div>
+      <ul class="err">
+        <li>Lancer avec les bras seuls : si les pieds ne bougent pas, il n'y a aucun transfert au tennis.</li>
+        <li>Prendre un ballon trop lourd : au-delà de 4 kg le geste ralentit et perd son intérêt.</li>
+      </ul>
+      <div class="load"><b>Charge</b> : 3 kg. Si la salle n'a pas de médecine-ball rebondissant, prends un <i>slam ball</i> et lance-le au sol en diagonale, même rotation.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=rotational+medicine+ball+throw+wall+tennis" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Skater jump (saut latéral)</h3><span class="dose">3×6 par jambe</span></div>
+  <p class="sub">Le déplacement du tennis est latéral, et la plupart des appuis se font sur une jambe. C'est ce que cet exercice entraîne, y compris la capacité à s'arrêter net.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Appui sur une jambe puis réception latérale sur l'autre">
+        <line class="fig-ground" x1="6" y1="118" x2="214" y2="118"/>
+        <text class="fig-label" x="6" y="16">1 · APPUI DROIT</text>
+        <circle class="fig-head" cx="48" cy="40" r="7"/>
+        <path class="fig-line" d="M48 47 L52 76"/>
+        <path class="fig-line" d="M52 76 L60 96 L58 118"/>
+        <path class="fig-line" d="M52 76 L34 92 L22 86"/>
+        <path class="fig-line" d="M50 54 L28 60"/>
+        <path class="fig-line" d="M50 54 L68 44"/>
+        <text class="fig-label" x="118" y="16">2 · RÉCEPTION</text>
+        <circle class="fig-head" cx="172" cy="40" r="7"/>
+        <path class="fig-line" d="M172 47 L168 76"/>
+        <path class="fig-line" d="M168 76 L160 96 L162 118"/>
+        <path class="fig-line" d="M168 76 L186 92 L198 86"/>
+        <path class="fig-line" d="M170 54 L192 60"/>
+        <path class="fig-line" d="M170 54 L152 44"/>
+        <path class="fig-arrow" d="M80 60 Q110 38 140 60"/>
+      </svg>
+      <figcaption>Saut de côté, réception amortie et tenue 1 seconde.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>En appui sur la jambe droite, genou légèrement fléchi.</li>
+        <li>Pousse latéralement et réceptionne sur la jambe gauche seule, le plus loin que tu contrôles.</li>
+        <li><b>Fige la réception une seconde</b>, genou dans l'axe du pied, avant de repartir dans l'autre sens.</li>
+        <li>6 sauts par jambe par série. Si tu titubes à la réception, réduis la distance : la qualité du freinage est tout l'exercice.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Enchaîner comme un métronome sans fixer la réception : tu travailles le cardio, pas la stabilité du genou.</li></ul>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=skater+jump+exercise+lateral+bound" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- FORCE -->
+<h2>3 · Force</h2>
+<p class="phase-meta">28 minutes, en trois supersets. C'est le bloc qui construit la masse et la force qui te manquent à 55 kg. Les deux exercices d'une paire s'enchaînent, puis 2 min de repos.</p>
+
+<div class="card">
+  <div class="card-head"><h3>A1 · Squat à la barre</h3><span class="dose">4×5</span></div>
+  <p class="sub">La base de tout : la poussée des jambes qui porte le service et les appuis bas en fond de court.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Squat barre, position debout puis position basse">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="16">1 · DEBOUT</text>
+        <path class="fig-line" d="M38 120 L64 120"/>
+        <path class="fig-line" d="M52 120 L52 42"/>
+        <circle class="fig-head" cx="52" cy="32" r="8"/>
+        <path class="fig-line" d="M52 46 L32 50"/>
+        <path class="fig-line" d="M52 46 L72 50"/>
+        <line class="fig-gear" x1="26" y1="48" x2="78" y2="48"/>
+        <rect class="fig-gear-solid" x="22" y="38" width="6" height="20" rx="2"/>
+        <rect class="fig-gear-solid" x="76" y="38" width="6" height="20" rx="2"/>
+        <text class="fig-label" x="118" y="16">2 · BAS</text>
+        <path class="fig-line" d="M148 120 L174 120"/>
+        <path class="fig-line" d="M160 120 L176 94"/>
+        <path class="fig-line" d="M176 94 L146 88"/>
+        <path class="fig-line" d="M146 88 L158 58"/>
+        <circle class="fig-head" cx="163" cy="48" r="8"/>
+        <path class="fig-line" d="M158 60 L138 64"/>
+        <path class="fig-line" d="M158 60 L178 64"/>
+        <line class="fig-gear" x1="132" y1="62" x2="184" y2="62"/>
+        <rect class="fig-gear-solid" x="128" y="52" width="6" height="20" rx="2"/>
+        <rect class="fig-gear-solid" x="182" y="52" width="6" height="20" rx="2"/>
+        <path class="fig-ghost" d="M160 40 L160 120"/>
+      </svg>
+      <figcaption>La barre reste à l'aplomb du milieu du pied (pointillés).</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Barre posée sur le haut du dos, <b>sur les muscles, jamais sur l'os du cou</b>. Mains un peu plus larges que les épaules, coudes sous la barre.</li>
+        <li>Pieds largeur d'épaules, pointes légèrement ouvertes. Grande inspiration, ventre dur, comme si tu allais recevoir un coup.</li>
+        <li>Descends en envoyant les hanches en arrière <b>et</b> les genoux vers l'avant, jusqu'à ce que le pli de la hanche passe sous le genou.</li>
+        <li>Remonte en poussant le sol avec tout le pied. Expire en haut.</li>
+        <li>Travaille dans un rack avec les barres de sécurité réglées juste sous ta position basse : tu peux rater sans danger.</li>
+      </ol>
+      <div class="k">Erreurs fréquentes</div>
+      <ul class="err">
+        <li>Les talons qui décollent : écarte un peu plus les pieds ou ouvre davantage les pointes.</li>
+        <li>Les genoux qui rentrent vers l'intérieur à la remontée : pense à écarter le sol avec les pieds.</li>
+        <li>Monter les fesses plus vite que les épaules : tu transformes le squat en soulevé de terre et tu charges le bas du dos.</li>
+      </ul>
+      <div class="load"><b>Point de départ, 55 kg</b> : barre à vide (20 kg) la première séance, pour valider la technique et la profondeur. Puis environ <b>30 à 35 kg</b> en 3×8 en décembre, et 40 à 50 kg en 4×5 en janvier si la progression suit. Objectif raisonnable en fin de cycle : squat à ton poids de corps.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=comment+faire+un+squat+barre+technique+debutant" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>A2 · Tractions</h3><span class="dose">4×5</span></div>
+  <p class="sub">Le meilleur retour sur investissement de la séance : dos, avant-bras et gainage, donc escalade et tennis en même temps.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Traction, bras tendus puis menton au-dessus de la barre">
+        <text class="fig-label" x="6" y="14">1 · SUSPENSION</text>
+        <line class="fig-gear" x1="18" y1="26" x2="86" y2="26"/>
+        <path class="fig-line" d="M38 26 L46 50"/>
+        <path class="fig-line" d="M66 26 L58 50"/>
+        <circle class="fig-head" cx="52" cy="46" r="7"/>
+        <path class="fig-line" d="M52 53 L52 86"/>
+        <path class="fig-line" d="M52 86 L46 110 L56 118"/>
+        <path class="fig-line" d="M52 86 L60 110 L70 116"/>
+        <text class="fig-label" x="118" y="14">2 · EN HAUT</text>
+        <line class="fig-gear" x1="126" y1="50" x2="152" y2="50"/>
+        <line class="fig-gear" x1="176" y1="50" x2="202" y2="50"/>
+        <path class="fig-line" d="M152 50 L142 68 L160 62"/>
+        <path class="fig-line" d="M176 50 L186 68 L168 62"/>
+        <circle class="fig-head" cx="164" cy="40" r="8"/>
+        <path class="fig-line" d="M164 50 L164 88"/>
+        <path class="fig-line" d="M164 88 L156 110 L166 118"/>
+        <path class="fig-line" d="M164 88 L172 110 L182 116"/>
+        <path class="fig-arrow" d="M104 92 L104 62"/>
+      </svg>
+      <figcaption>Prise pronation (paumes vers l'avant), largeur d'épaules.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Suspension bras tendus, épaules actives (tire les omoplates vers le bas avant de plier les bras).</li>
+        <li>Monte en amenant les coudes vers les côtes, poitrine vers la barre, menton au-dessus.</li>
+        <li>Redescends en 2 à 3 secondes, bras complètement tendus en bas. <b>La descente lente est ce qui fait progresser.</b></li>
+        <li>Jambes serrées et légèrement devant, sans balancier.</li>
+      </ol>
+      <div class="k">Si tu n'en fais pas 5</div>
+      <ul>
+        <li>Élastique autour du genou passé sur la barre, ou machine à assistance.</li>
+        <li>Sinon : négatives seules — tu montes sur une marche, menton au-dessus, et tu descends en 5 secondes. 4 séries de 4.</li>
+      </ul>
+      <div class="load"><b>Point de départ, 55 kg</b> : si tu passes 8 répétitions propres à vide, lest avec une ceinture, <b>+4 kg puis +8 kg</b>. Le lest est ce qui sert l'escalade.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=traction+pull+up+technique+francais" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>B1 · Fente bulgare</h3><span class="dose">3×6 par jambe</span></div>
+  <p class="sub">Une jambe à la fois, comme sur un court et comme sur un flotteur. Révèle et corrige ton déséquilibre gauche/droite.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Fente bulgare, pied arrière sur un banc, position haute puis basse">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="16">1 · HAUT</text>
+        <rect class="fig-gear" x="10" y="80" width="38" height="6" rx="2"/>
+        <path class="fig-gear" d="M16 86 L16 120 M42 86 L42 120"/>
+        <circle class="fig-head" cx="76" cy="34" r="8"/>
+        <path class="fig-line" d="M76 42 L74 76"/>
+        <path class="fig-line" d="M74 76 L80 98 L80 120"/>
+        <path class="fig-line" d="M74 76 L54 84 L40 78"/>
+        <path class="fig-line" d="M76 50 L66 74"/>
+        <path class="fig-line" d="M76 50 L88 74"/>
+        <rect class="fig-gear-solid" x="58" y="74" width="16" height="6" rx="3"/>
+        <rect class="fig-gear-solid" x="82" y="74" width="16" height="6" rx="3"/>
+        <text class="fig-label" x="118" y="16">2 · BAS</text>
+        <rect class="fig-gear" x="122" y="80" width="38" height="6" rx="2"/>
+        <path class="fig-gear" d="M128 86 L128 120 M154 86 L154 120"/>
+        <circle class="fig-head" cx="188" cy="52" r="8"/>
+        <path class="fig-line" d="M188 60 L186 92"/>
+        <path class="fig-line" d="M186 92 L196 106 L192 120"/>
+        <path class="fig-line" d="M186 92 L164 102 L150 78"/>
+        <path class="fig-line" d="M188 68 L178 94"/>
+        <path class="fig-line" d="M188 68 L200 94"/>
+        <rect class="fig-gear-solid" x="170" y="94" width="16" height="6" rx="3"/>
+        <rect class="fig-gear-solid" x="194" y="94" width="16" height="6" rx="3"/>
+      </svg>
+      <figcaption>Haltères dans les mains, pied arrière posé sur un banc.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Dos à un banc, pose le dessus du pied arrière dessus. Le pied avant est assez loin pour que le genou reste au-dessus de la cheville en bas.</li>
+        <li>Un haltère dans chaque main, bras le long du corps.</li>
+        <li>Descends droit vers le sol jusqu'à ce que la cuisse avant soit à l'horizontale, buste très légèrement penché en avant.</li>
+        <li>Remonte en poussant dans le talon avant. 6 répétitions, puis change de jambe sans repos.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Pied avant trop proche du banc : le genou part loin devant et ça tire sur la rotule. Avance d'un demi-pied.</li></ul>
+      <div class="load"><b>Point de départ</b> : au poids du corps la première semaine. Puis <b>2×6 kg</b>, et monte jusqu'à 2×12 kg.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=fente+bulgare+technique" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>B2 · Développé incliné haltères</h3><span class="dose">3×6</span></div>
+  <p class="sub">Équilibre le travail de traction et donne de la masse sur le haut du corps, ce qui manque à 55 kg.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Développé incliné avec haltères, position basse puis bras tendus">
+        <line class="fig-ground" x1="6" y1="122" x2="214" y2="122"/>
+        <path class="fig-gear" d="M46 104 L96 104 L140 52"/>
+        <path class="fig-gear" d="M56 104 L56 122 M124 71 L124 122"/>
+        <circle class="fig-head" cx="143" cy="44" r="8"/>
+        <path class="fig-line" d="M136 56 L96 98"/>
+        <path class="fig-line" d="M96 98 L72 112 L58 122"/>
+        <path class="fig-line" d="M134 58 L116 78 L134 86"/>
+        <rect class="fig-gear-solid" x="132" y="82" width="18" height="7" rx="3"/>
+        <path class="fig-ghost" d="M134 58 L160 36"/>
+        <rect class="fig-ghost" x="156" y="28" width="18" height="7" rx="3"/>
+        <path class="fig-arrow" d="M156 78 L172 52"/>
+        <text class="fig-label" x="148" y="104">1 · BAS</text>
+        <text class="fig-label" x="112" y="26">2 · TENDU</text>
+      </svg>
+      <figcaption>Banc incliné à 30°, pieds au sol.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Banc à 30°, haltères posés sur les cuisses, puis bascule en arrière pour les amener à hauteur de poitrine.</li>
+        <li>Omoplates serrées dans le banc, coudes à 45° du corps (<b>pas écartés à 90°</b> : c'est ce qui abîme les épaules).</li>
+        <li>Descends jusqu'à ce que les haltères arrivent au niveau de la poitrine, pousse vers le haut sans cogner les haltères l'un contre l'autre.</li>
+      </ol>
+      <div class="load"><b>Point de départ</b> : 2×8 kg pour caler le mouvement, puis 2×12 à 2×16 kg.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=developpe+incline+halteres+technique" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>C1 · Soulevé de terre roumain</h3><span class="dose">3×8</span></div>
+  <p class="sub">Ischio-jambiers et fessiers : la chaîne arrière, qui protège le bas du dos et qui freine le corps dans les changements de direction.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Soulevé de terre roumain, debout puis buste penché barre sous les genoux">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="16">1 · DEBOUT</text>
+        <circle class="fig-head" cx="52" cy="32" r="7"/>
+        <path class="fig-line" d="M52 39 L52 72"/>
+        <path class="fig-line" d="M52 72 L50 96 L50 120"/>
+        <path class="fig-line" d="M52 72 L58 96 L58 120"/>
+        <path class="fig-line" d="M52 46 L44 74"/>
+        <path class="fig-line" d="M52 46 L62 74"/>
+        <line class="fig-gear" x1="28" y1="76" x2="78" y2="76"/>
+        <rect class="fig-gear-solid" x="26" y="66" width="5" height="20" rx="2"/>
+        <rect class="fig-gear-solid" x="75" y="66" width="5" height="20" rx="2"/>
+        <text class="fig-label" x="118" y="16">2 · PENCHÉ</text>
+        <circle class="fig-head" cx="134" cy="54" r="7"/>
+        <path class="fig-line" d="M141 56 L174 66"/>
+        <path class="fig-line" d="M174 66 L176 94 L174 120"/>
+        <path class="fig-line" d="M148 58 L144 92"/>
+        <line class="fig-gear" x1="120" y1="92" x2="170" y2="92"/>
+        <rect class="fig-gear-solid" x="118" y="82" width="5" height="20" rx="2"/>
+        <rect class="fig-gear-solid" x="167" y="82" width="5" height="20" rx="2"/>
+        <path class="fig-arrow" d="M192 62 L198 80"/>
+      </svg>
+      <figcaption>Le dos reste parfaitement plat, les hanches reculent.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Debout, barre contre les cuisses, prise largeur d'épaules, genoux à peine fléchis — et ils ne bougeront plus.</li>
+        <li>Envoie les hanches <b>en arrière</b> en faisant glisser la barre le long des jambes. Le buste descend parce que les hanches reculent, pas parce que tu te penches.</li>
+        <li>Arrête-toi quand tu sens l'étirement sous les cuisses, en général barre à mi-tibia. Si le dos s'arrondit, tu es descendu trop bas.</li>
+        <li>Remonte en serrant les fessiers.</li>
+      </ol>
+      <div class="k">Erreurs fréquentes</div>
+      <ul class="err">
+        <li>Dos arrondi : c'est la seule faute vraiment dangereuse de la séance. Allège.</li>
+        <li>Barre qui s'éloigne des jambes : elle doit les frôler tout du long.</li>
+      </ul>
+      <div class="load"><b>Point de départ, 55 kg</b> : 30 kg pour apprendre, puis 40 à 55 kg. Cet exercice supporte plus de charge que le squat, mais seulement si le dos reste plat.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=souleve+de+terre+roumain+technique+romanian+deadlift" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>C2 · Tirage horizontal à la poulie</h3><span class="dose">3×10</span></div>
+  <p class="sub">Contrepoids du service : il renforce l'arrière de l'épaule, la zone que le tennis néglige et qui finit par faire mal.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Tirage horizontal assis à la poulie, bras tendus puis coudes en arrière">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="16">1 · BRAS TENDUS</text>
+        <rect class="fig-gear" x="60" y="92" width="38" height="6" rx="2"/>
+        <circle class="fig-head" cx="86" cy="52" r="7"/>
+        <path class="fig-line" d="M86 59 L84 90"/>
+        <path class="fig-line" d="M84 90 L52 94 L46 110"/>
+        <path class="fig-line" d="M86 66 L44 70"/>
+        <path class="fig-gear" d="M44 70 L12 70"/>
+        <text class="fig-label" x="118" y="16">2 · TIRÉ</text>
+        <rect class="fig-gear" x="172" y="92" width="38" height="6" rx="2"/>
+        <circle class="fig-head" cx="198" cy="52" r="7"/>
+        <path class="fig-line" d="M198 59 L196 90"/>
+        <path class="fig-line" d="M196 90 L164 94 L158 110"/>
+        <path class="fig-line" d="M198 66 L210 80 L178 72"/>
+        <path class="fig-gear" d="M178 72 L124 72"/>
+        <path class="fig-arrow" d="M146 50 L124 50"/>
+      </svg>
+      <figcaption>Assis, buste droit, poignée tirée vers le nombril.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Assis, pieds calés, jambes à peine fléchies, dos droit.</li>
+        <li>Tire la poignée vers le nombril en amenant les coudes derrière toi, omoplates qui se rapprochent.</li>
+        <li>Reviens en laissant les bras s'allonger complètement, sans que le buste parte en avant.</li>
+      </ol>
+      <div class="k">Erreur fréquente</div>
+      <ul class="err"><li>Se balancer d'avant en arrière pour lancer la charge : le buste reste vertical, c'est le dos qui travaille.</li></ul>
+      <div class="load"><b>Point de départ</b> : 25 à 30 kg, à monter vers 40 kg. Les 10 répétitions doivent rester propres.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRONC -->
+<h2>4 · Tronc et prévention</h2>
+<p class="phase-meta">8 minutes. Le tronc du joueur de tennis ne sert pas à plier le corps, il sert à l'empêcher de tourner au mauvais moment. D'où des exercices qui résistent au mouvement au lieu d'en produire.</p>
+
+<div class="card">
+  <div class="card-head"><h3>Pallof press</h3><span class="dose">3×10 par côté</span></div>
+  <p class="sub">Anti-rotation : c'est ce qui tient le buste quand tu frappes en déséquilibre.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Pallof press, mains à la poitrine puis bras tendus devant">
+        <line class="fig-ground" x1="6" y1="120" x2="214" y2="120"/>
+        <text class="fig-label" x="6" y="16">1 · AU STERNUM</text>
+        <path class="fig-gear" d="M10 56 L48 60"/>
+        <circle class="fig-head" cx="62" cy="36" r="7"/>
+        <path class="fig-line" d="M62 43 L62 84"/>
+        <path class="fig-line" d="M62 84 L52 104 L50 120"/>
+        <path class="fig-line" d="M62 84 L74 104 L76 120"/>
+        <path class="fig-line" d="M62 54 L50 60"/>
+        <path class="fig-line" d="M62 54 L52 62"/>
+        <text class="fig-label" x="118" y="16">2 · TENDU</text>
+        <path class="fig-gear" d="M120 56 L150 60"/>
+        <circle class="fig-head" cx="176" cy="36" r="7"/>
+        <path class="fig-line" d="M176 43 L176 84"/>
+        <path class="fig-line" d="M176 84 L166 104 L164 120"/>
+        <path class="fig-line" d="M176 84 L188 104 L190 120"/>
+        <path class="fig-line" d="M176 54 L152 60"/>
+        <path class="fig-line" d="M176 54 L152 62"/>
+        <path class="fig-arrow" d="M150 104 L124 104"/>
+      </svg>
+      <figcaption>Debout de profil, câble à hauteur de poitrine.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Debout de profil par rapport à la poulie, câble réglé à hauteur de poitrine, poignée tenue à deux mains contre le sternum.</li>
+        <li>Fais deux pas de côté pour mettre le câble en tension : il cherche à te faire pivoter vers lui.</li>
+        <li>Tends les bras devant toi <b>sans laisser le buste tourner d'un millimètre</b>, tiens 2 secondes, reviens.</li>
+        <li>10 répétitions, puis tourne-toi et refais de l'autre côté.</li>
+      </ol>
+      <div class="load"><b>Charge</b> : légère, 10 à 15 kg. L'objectif est de ne pas bouger, pas de tirer lourd.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=pallof+press+technique" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Gainage latéral</h3><span class="dose">3×30 s par côté</span></div>
+  <p class="sub">Le côté du tronc, directement sollicité au service et dans la posture de wingfoil.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Position de gainage latéral sur l'avant-bras">
+        <line class="fig-ground" x1="6" y1="110" x2="214" y2="110"/>
+        <circle class="fig-head" cx="48" cy="44" r="7"/>
+        <path class="fig-line" d="M55 48 L168 94"/>
+        <path class="fig-line" d="M62 52 L58 86 L40 86"/>
+        <path class="fig-line" d="M68 54 L74 20"/>
+        <path class="fig-line" d="M168 94 L186 110"/>
+        <path class="fig-line" d="M168 94 L178 108"/>
+        <path class="fig-ghost" d="M52 46 L172 96"/>
+      </svg>
+      <figcaption>Épaule, hanche et cheville sur une seule ligne.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Sur le côté, en appui sur l'avant-bras, coude sous l'épaule, pieds superposés.</li>
+        <li>Monte les hanches jusqu'à aligner cheville, hanche et épaule. Bras libre tendu vers le plafond.</li>
+        <li>Respire normalement pendant 30 secondes. Si les hanches s'affaissent, arrête la série : ce temps-là ne compte plus.</li>
+      </ol>
+      <div class="k">Variante plus facile</div>
+      <ul><li>Appui sur les genoux pliés au lieu des pieds.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Extension de poignet excentrique</h3><span class="dose">2×15 par bras</span></div>
+  <p class="sub">La prévention de l'épicondylite (le « tennis elbow »). Tu cumules tennis et escalade : c'est le risque numéro un de ton hiver, et c'est l'exercice qui a le plus de preuves derrière lui.</p>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Extension puis descente lente du poignet avec un haltère léger">
+        <text class="fig-label" x="6" y="16">1 · RELEVÉ</text>
+        <rect class="fig-gear" x="14" y="76" width="86" height="7" rx="3"/>
+        <path class="fig-line" d="M24 70 L84 70"/>
+        <path class="fig-line" d="M84 70 L92 54"/>
+        <rect class="fig-gear-solid" x="86" y="44" width="16" height="7" rx="3"/>
+        <text class="fig-label" x="118" y="16">2 · DESCENTE</text>
+        <rect class="fig-gear" x="126" y="76" width="86" height="7" rx="3"/>
+        <path class="fig-line" d="M136 70 L196 70"/>
+        <path class="fig-line" d="M196 70 L202 92"/>
+        <rect class="fig-gear-solid" x="196" y="94" width="16" height="7" rx="3"/>
+        <path class="fig-arrow" d="M210 60 L212 88"/>
+      </svg>
+      <figcaption>Avant-bras posé sur la cuisse ou un banc, paume vers le sol.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>Assis, avant-bras posé sur la cuisse, main dans le vide, <b>paume vers le sol</b>, petit haltère tenu.</li>
+        <li>Monte le poignet en t'aidant de l'autre main.</li>
+        <li>Lâche l'aide et laisse redescendre <b>en 3 secondes</b>, lentement, contre la résistance. C'est la descente seule qui soigne et prévient.</li>
+      </ol>
+      <div class="load"><b>Charge</b> : 1 à 2 kg, pas plus. À refaire une deuxième fois dans la semaine à la maison, ça prend 4 minutes — par exemple le mercredi, entre l'escalade et le tennis.</div>
+      <p class="video"><a href="https://www.youtube.com/results?search_query=eccentric+wrist+extension+tennis+elbow+exercise" target="_blank" rel="noopener">Voir des démonstrations vidéo →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- CARDIO -->
+<h2>5 · Cardio intermittent</h2>
+<p class="phase-meta">6 minutes pour finir. Un point de tennis dure 5 à 10 secondes, suivi de 20 secondes de récupération : on entraîne exactement ce rapport, pas de la course continue.</p>
+
+<div class="card">
+  <div class="card-head"><h3>Rameur ou vélo, 10 s / 20 s</h3><span class="dose">12 à 16 fois</span></div>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Schéma d'alternance 10 secondes d'effort et 20 secondes de récupération">
+        <line class="fig-ground" x1="10" y1="96" x2="210" y2="96"/>
+        <rect class="fig-gear-solid" x="14" y="40" width="18" height="56" rx="2"/>
+        <rect class="fig-gear" x="34" y="78" width="34" height="18" rx="2"/>
+        <rect class="fig-gear-solid" x="70" y="40" width="18" height="56" rx="2"/>
+        <rect class="fig-gear" x="90" y="78" width="34" height="18" rx="2"/>
+        <rect class="fig-gear-solid" x="126" y="40" width="18" height="56" rx="2"/>
+        <rect class="fig-gear" x="146" y="78" width="34" height="18" rx="2"/>
+        <rect class="fig-gear-solid" x="182" y="40" width="18" height="56" rx="2"/>
+        <text class="fig-label" x="12" y="32">10 s À FOND</text>
+        <text class="fig-label" x="36" y="116">20 s FACILE</text>
+      </svg>
+      <figcaption>6 minutes au total, chrono du mur ou de la machine.</figcaption>
+    </figure>
+    <div>
+      <div class="k">Comment</div>
+      <ol>
+        <li>10 secondes à intensité maximale, 20 secondes à tourner les jambes tranquillement.</li>
+        <li>12 répétitions en décembre, 16 en janvier.</li>
+        <li>Si tu n'arrives plus à atteindre la même puissance sur les dernières, arrête : la qualité compte plus que le compte.</li>
+      </ol>
+      <div class="k">Les semaines de tournoi</div>
+      <ul><li>On supprime ce bloc : rien de dur dans les 48 h qui précèdent un match.</li></ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Règle de progression.</b> Même séance chaque lundi. Quand les séries sortent propres avec deux répétitions encore en réserve, tu ajoutes 2,5 kg sur squat et soulevé de terre, 1 à 2 kg par haltère, ou du lest aux tractions. Note tes charges : sans carnet, tu ne sauras pas si tu progresses.</p>
+  <p><b>Si tu manques de temps.</b> Ordre de sacrifice : d'abord le cardio, puis le bloc tronc, puis C1/C2. On ne sacrifie jamais l'échauffement d'épaule ni le bloc puissance.</p>
+  <p><b>Douleur.</b> Une courbature est normale 24 à 48 h après. Une douleur articulaire vive, un point précis dans l'épaule ou le coude : tu arrêtes l'exercice en cause le jour même, tu ne « passes pas au travers ».</p>
+  <p>Détail du cycle, du calendrier et du reste de la semaine : voir la note <i>Programme d'entraînement hiver 2026</i>.</p>
+</footer>
+
+</body>
+</html>
