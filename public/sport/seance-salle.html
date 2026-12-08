@@ -135,6 +135,21 @@
   #session button[disabled] { opacity: .35; cursor: default; }
   #session button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
   #session button.quit { border: none; background: none; color: var(--muted); padding: 6px; text-decoration: underline; }
+  .video-wrap {
+    margin-top: 16px; max-width: 440px; aspect-ratio: 16 / 9;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #000;
+  }
+  .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-facade {
+    display: block; width: 100%; height: 100%; padding: 0; border: 0;
+    position: relative; cursor: pointer; background: #000; font: inherit;
+  }
+  .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .62; }
+  .video-facade .play {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    color: #fff; font-weight: 700; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.9);
+  }
+  .video-facade:hover img { opacity: .8; }
 </style>
 </head>
 <body>
@@ -178,7 +193,7 @@
 <h2>1 · Échauffement</h2>
 <p class="phase-meta">8 minutes. Non négociable : c'est aussi la prévention de l'épaule et du coude, les deux articulations que le tennis et l'escalade sollicitent en même temps.</p>
 
-<div class="card" data-work="180" data-sets="1">
+<div class="card" data-work="180" data-sets="1" data-video="GG_z7CnOWMI">
   <div class="card-head"><h3>Rameur, montée progressive</h3><span class="dose">3 min</span></div>
   <p class="sub">Mise en température générale.</p>
   <div class="grid">
@@ -217,7 +232,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card" data-video="dRXO0agekxA">
   <div class="card-head"><h3>Cat-camel (dos rond / dos creux)</h3><span class="dose">5 aller-retours</span></div>
   <p class="sub">Réveille la mobilité de la colonne, segment par segment.</p>
   <div class="grid">
@@ -249,7 +264,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card" data-video="93C-PRmMra0">
   <div class="card-head"><h3>Open book</h3><span class="dose">5 par côté</span></div>
   <p class="sub">Rotation du haut du dos. C'est exactement l'amplitude qui manque sur un service et sur un revers à deux mains.</p>
   <div class="grid">
@@ -284,7 +299,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card" data-video="YA3GIW6eWBo">
   <div class="card-head"><h3>Fente avec rotation</h3><span class="dose">5 par côté</span></div>
   <p class="sub">Ouvre la hanche arrière et le buste en même temps. Prépare la fente bulgare qui arrive plus tard.</p>
   <div class="grid">
@@ -320,7 +335,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="2" data-rest="45">
+<div class="card" data-sets="2" data-rest="45" data-video="NmlY4BuXKng">
   <div class="card-head"><h3>Rotation externe à l'élastique</h3><span class="dose">2×15</span></div>
   <p class="sub">Le muscle qui freine ton bras après la frappe. C'est l'assurance anti-tendinite d'épaule, et ça coûte 90 secondes.</p>
   <div class="grid">
@@ -358,7 +373,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card" data-video="v6p7aiVuPy4">
   <div class="card-head"><h3>Y-T-W</h3><span class="dose">1×8 de chaque</span></div>
   <p class="sub">Réveille le haut du dos avant les tractions et le squat.</p>
   <div class="grid">
@@ -397,7 +412,7 @@
 <h2>2 · Puissance</h2>
 <p class="phase-meta">10 minutes, sur un corps frais. C'est le bloc le plus directement transférable au tennis : on cherche la vitesse, jamais la fatigue. Repos complet entre les séries.</p>
 
-<div class="card" data-sets="8" data-rest="45" data-set-label="série (un côté)">
+<div class="card" data-sets="8" data-rest="45" data-set-label="série (un côté)" data-video="9dWwmyZ1Wng">
   <div class="card-head"><h3>Lancer de médecine-ball en rotation</h3><span class="dose">4×5 par côté</span></div>
   <p class="sub">Le geste du coup droit, mais sans raquette et sans contrainte technique : tu apprends à envoyer la force depuis le sol et la hanche.</p>
   <div class="grid">
@@ -445,7 +460,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="3" data-rest="60">
+<div class="card" data-sets="3" data-rest="60" data-video="Xz27DudBfSs">
   <div class="card-head"><h3>Skater jump (saut latéral)</h3><span class="dose">3×6 par jambe</span></div>
   <p class="sub">Le déplacement du tennis est latéral, et la plupart des appuis se font sur une jambe. C'est ce que cet exercice entraîne, y compris la capacité à s'arrêter net.</p>
   <div class="grid">
@@ -489,7 +504,7 @@
 <h2>3 · Force</h2>
 <p class="phase-meta">28 minutes, en trois supersets. C'est le bloc qui construit la masse et la force qui te manquent à 55 kg. Les deux exercices d'une paire s'enchaînent, puis 2 min de repos.</p>
 
-<div class="card" data-sets="4" data-rest="20" data-rest-label="enchaîne A2 · tractions">
+<div class="card" data-sets="4" data-rest="20" data-rest-label="enchaîne A2 · tractions" data-video="B0Pki58hb50">
   <div class="card-head"><h3>A1 · Squat à la barre</h3><span class="dose">4×5</span></div>
   <p class="sub">La base de tout : la poussée des jambes qui porte le service et les appuis bas en fond de court.</p>
   <div class="grid">
@@ -541,7 +556,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="4" data-rest="120" data-rest-label="repos, puis retour au squat">
+<div class="card" data-sets="4" data-rest="120" data-rest-label="repos, puis retour au squat" data-video="ofcnTY-Ymss">
   <div class="card-head"><h3>A2 · Tractions</h3><span class="dose">4×5</span></div>
   <p class="sub">Le meilleur retour sur investissement de la séance : dos, avant-bras et gainage, donc escalade et tennis en même temps.</p>
   <div class="grid">
@@ -587,7 +602,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="3" data-rest="20" data-rest-label="enchaîne B2 · développé">
+<div class="card" data-sets="3" data-rest="20" data-rest-label="enchaîne B2 · développé" data-video="WPgr0Kqx_Xg">
   <div class="card-head"><h3>B1 · Fente bulgare</h3><span class="dose">3×6 par jambe</span></div>
   <p class="sub">Une jambe à la fois, comme sur un court et comme sur un flotteur. Révèle et corrige ton déséquilibre gauche/droite.</p>
   <div class="grid">
@@ -635,7 +650,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="3" data-rest="120" data-rest-label="repos, puis retour à la fente">
+<div class="card" data-sets="3" data-rest="120" data-rest-label="repos, puis retour à la fente" data-video="evKkCO7Sbfk">
   <div class="card-head"><h3>B2 · Développé incliné haltères</h3><span class="dose">3×6</span></div>
   <p class="sub">Équilibre le travail de traction et donne de la masse sur le haut du corps, ce qui manque à 55 kg.</p>
   <div class="grid">
@@ -670,7 +685,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="3" data-rest="20" data-rest-label="enchaîne C2 · tirage">
+<div class="card" data-sets="3" data-rest="20" data-rest-label="enchaîne C2 · tirage" data-video="5i2LBWGF7KE">
   <div class="card-head"><h3>C1 · Soulevé de terre roumain</h3><span class="dose">3×8</span></div>
   <p class="sub">Ischio-jambiers et fessiers : la chaîne arrière, qui protège le bas du dos et qui freine le corps dans les changements de direction.</p>
   <div class="grid">
@@ -718,7 +733,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="3" data-rest="120" data-rest-label="repos, puis retour au soulevé">
+<div class="card" data-sets="3" data-rest="120" data-rest-label="repos, puis retour au soulevé" data-video="92kb9OuHKgc">
   <div class="card-head"><h3>C2 · Tirage horizontal à la poulie</h3><span class="dose">3×10</span></div>
   <p class="sub">Contrepoids du service : il renforce l'arrière de l'épaule, la zone que le tennis néglige et qui finit par faire mal.</p>
   <div class="grid">
@@ -761,7 +776,7 @@
 <h2>4 · Tronc et prévention</h2>
 <p class="phase-meta">8 minutes. Le tronc du joueur de tennis ne sert pas à plier le corps, il sert à l'empêcher de tourner au mauvais moment. D'où des exercices qui résistent au mouvement au lieu d'en produire.</p>
 
-<div class="card" data-sets="6" data-rest="45" data-set-label="série (un côté)">
+<div class="card" data-sets="6" data-rest="45" data-set-label="série (un côté)" data-video="Pz95Wgyt9MA">
   <div class="card-head"><h3>Pallof press</h3><span class="dose">3×10 par côté</span></div>
   <p class="sub">Anti-rotation : c'est ce qui tient le buste quand tu frappes en déséquilibre.</p>
   <div class="grid">
@@ -802,7 +817,7 @@
   </div>
 </div>
 
-<div class="card" data-work="30" data-sets="6" data-rest="30" data-set-label="côté">
+<div class="card" data-work="30" data-sets="6" data-rest="30" data-set-label="côté" data-video="Bkxf7jtboDs">
   <div class="card-head"><h3>Gainage latéral</h3><span class="dose">3×30 s par côté</span></div>
   <p class="sub">Le côté du tronc, directement sollicité au service et dans la posture de wingfoil.</p>
   <div class="grid">
@@ -832,7 +847,7 @@
   </div>
 </div>
 
-<div class="card" data-sets="4" data-rest="30" data-set-label="série (un bras)">
+<div class="card" data-sets="4" data-rest="30" data-set-label="série (un bras)" data-video="u3lHjVyLzls">
   <div class="card-head"><h3>Extension de poignet excentrique</h3><span class="dose">2×15 par bras</span></div>
   <p class="sub">La prévention de l'épicondylite (le « tennis elbow »). Tu cumules tennis et escalade : c'est le risque numéro un de ton hiver, et c'est l'exercice qui a le plus de preuves derrière lui.</p>
   <div class="grid">
@@ -869,7 +884,7 @@
 <h2>5 · Cardio intermittent</h2>
 <p class="phase-meta">6 minutes pour finir. Un point de tennis dure 5 à 10 secondes, suivi de 20 secondes de récupération : on entraîne exactement ce rapport, pas de la course continue.</p>
 
-<div class="card" data-work="10" data-sets="12" data-rest="20">
+<div class="card" data-work="10" data-sets="12" data-rest="20" data-video="QHv1wC0XQ3U">
   <div class="card-head"><h3>Rameur ou vélo, 10 s / 20 s</h3><span class="dose">12 à 16 fois</span></div>
   <div class="grid">
     <figure>
@@ -931,6 +946,32 @@
     var n = c.previousElementSibling;
     while (n && n.tagName !== 'H2') n = n.previousElementSibling;
     return n ? n.textContent.replace(/^\s*\d+\s*·\s*/, '') : '';
+  });
+
+  cards.forEach(function (card) {
+    var id = card.dataset.video;
+    if (!id) return;
+    var titre = card.querySelector('h3').textContent;
+    var wrap = document.createElement('div');
+    wrap.className = 'video-wrap';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'video-facade';
+    btn.setAttribute('aria-label', 'Lire la démonstration vidéo : ' + titre);
+    btn.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg">'
+      + '<span class="play">▶ Voir la démonstration</span>';
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = 'Démonstration — ' + titre;
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      wrap.replaceChild(f, btn);
+    });
+    wrap.appendChild(btn);
+    var old = card.querySelector('.video');
+    if (old) old.parentNode.replaceChild(wrap, old);
+    else (card.querySelector('.grid > div:last-child') || card).appendChild(wrap);
   });
   var el = function (id) { return document.getElementById(id); };
   var idx = 0, phase = 'idle', running = false, set = 1, remaining = 0, endAt = 0, wake = null;
