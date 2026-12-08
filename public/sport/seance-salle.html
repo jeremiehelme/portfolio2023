@@ -135,21 +135,20 @@
   #session button[disabled] { opacity: .35; cursor: default; }
   #session button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
   #session button.quit { border: none; background: none; color: var(--muted); padding: 6px; text-decoration: underline; }
+  .media { margin-bottom: 4px; }
+  .tabs { display: flex; gap: 6px; margin: 0 0 10px; }
+  .tabs button {
+    flex: 1; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 8px 10px; border-radius: 8px; color: var(--muted);
+    border: 1px solid var(--border); background: transparent;
+  }
+  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .video-wrap {
-    margin-top: 16px; max-width: 440px; aspect-ratio: 16 / 9;
-    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #000;
+    aspect-ratio: 16 / 9; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; background: #000;
   }
   .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .video-facade {
-    display: block; width: 100%; height: 100%; padding: 0; border: 0;
-    position: relative; cursor: pointer; background: #000; font: inherit;
-  }
-  .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .62; }
-  .video-facade .play {
-    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-    color: #fff; font-weight: 700; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.9);
-  }
-  .video-facade:hover img { opacity: .8; }
+  .video-wrap .loading { color: #fff; font-size: 14px; display: block; padding: 12px; }
 </style>
 </head>
 <body>
@@ -950,28 +949,51 @@
 
   cards.forEach(function (card) {
     var id = card.dataset.video;
-    if (!id) return;
+    var fig = card.querySelector('figure');
+    if (!id || !fig) return;
     var titre = card.querySelector('h3').textContent;
+
     var wrap = document.createElement('div');
     wrap.className = 'video-wrap';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'video-facade';
-    btn.setAttribute('aria-label', 'Lire la démonstration vidéo : ' + titre);
-    btn.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg">'
-      + '<span class="play">▶ Voir la démonstration</span>';
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      f.title = 'Démonstration — ' + titre;
-      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
-      wrap.replaceChild(f, btn);
-    });
-    wrap.appendChild(btn);
+    wrap.hidden = true;
+
+    var media = document.createElement('div');
+    media.className = 'media';
+    var tabs = document.createElement('div');
+    tabs.className = 'tabs';
+    var bS = document.createElement('button');
+    var bV = document.createElement('button');
+    bS.type = bV.type = 'button';
+    bS.textContent = 'Schéma';
+    bV.textContent = '▶ Vidéo';
+    bS.setAttribute('aria-selected', 'true');
+    bV.setAttribute('aria-selected', 'false');
+    tabs.appendChild(bS); tabs.appendChild(bV);
+
+    fig.parentNode.insertBefore(media, fig);
+    media.appendChild(tabs);
+    media.appendChild(fig);
+    media.appendChild(wrap);
+
+    function montre(video) {
+      bS.setAttribute('aria-selected', video ? 'false' : 'true');
+      bV.setAttribute('aria-selected', video ? 'true' : 'false');
+      fig.hidden = video;
+      wrap.hidden = !video;
+      if (video && !wrap.querySelector('iframe')) {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = 'Démonstration — ' + titre;
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        wrap.appendChild(f);
+      }
+    }
+    bS.addEventListener('click', function () { montre(false); });
+    bV.addEventListener('click', function () { montre(true); });
+
     var old = card.querySelector('.video');
-    if (old) old.parentNode.replaceChild(wrap, old);
-    else (card.querySelector('.grid > div:last-child') || card).appendChild(wrap);
+    if (old) old.parentNode.removeChild(old);
   });
   var el = function (id) { return document.getElementById(id); };
   var idx = 0, phase = 'idle', running = false, set = 1, remaining = 0, endAt = 0, wake = null;
