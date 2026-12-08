@@ -985,7 +985,8 @@
       ? (c.work ? fmt(c.work) : (c.rest ? fmt(c.rest) : '—'))
       : fmt(remaining);
     el('clock').className = 'clock' + (phase === 'rest' ? ' rest' : '') + (phase === 'idle' ? ' idle' : '');
-    el('go').textContent = running ? 'Pause' : (phase === 'idle' ? (c.work ? 'Démarrer' : 'Lancer le repos') : 'Reprendre');
+    el('go').textContent = (!c.work && !c.rest) ? 'Sans minuteur'
+      : (running ? 'Pause' : (phase === 'idle' ? (c.work ? 'Démarrer' : 'Lancer le repos') : 'Reprendre'));
     el('go').disabled = !c.work && !c.rest;
     el('reset').disabled = phase === 'idle';
     el('state').textContent = stateText(c);
